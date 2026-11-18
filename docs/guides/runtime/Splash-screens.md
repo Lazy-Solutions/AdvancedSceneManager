@@ -1,5 +1,5 @@
 <!---runtime/Splash-screens.md-->
-[← Back](readme.md) | [🏠 Home](../readme.md)
+[← Back](readme.md) | [🏠 Home](../../readme.md)
 ## Runtime
 ### Splash Screens
 
@@ -70,6 +70,34 @@ Once your script is ready:
 
 ---
 
+## Creating a Discoverable Splash Screen
+
+Both APIs are supported. The scene-based API uses a `SplashScreen` component in a Unity scene. The discoverable API uses the same UI Toolkit `LoadingScreenViewModel` as discoverable loading screens. The `[SplashScreen]` attribute makes it available in the splash screen picker under **ASM Settings > Startup**, with no dedicated scene required.
+
+```csharp
+using AdvancedSceneManager.Loading;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+[SplashScreen("Studio Splash")]
+public class StudioSplashViewModel : LoadingScreenViewModel
+{
+    public override VisualElement CreateGUI()
+    {
+        return new Label("My Studio")
+        {
+            style =
+            {
+                flexGrow = 1,
+                backgroundColor = Color.black,
+                color = Color.white,
+                unityTextAlign = TextAnchor.MiddleCenter
+            }
+        };
+    }
+}
+```
+
 ## Progress Feedback (Optional)
 
 Splash screens may optionally display progress using the same `ILoadProgressData` interface as loading screens:
@@ -100,4 +128,4 @@ SceneManager.assets.defaults.splashFadeScene
 [📄 Preloading](Preloading.md)\
 [📄 Scene loaders](Scene-loaders.md)
 
-[← Back](readme.md) | [🏠 Home](../readme.md)
+[← Back](readme.md) | [🏠 Home](../../readme.md)

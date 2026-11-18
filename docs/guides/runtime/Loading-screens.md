@@ -1,5 +1,5 @@
 <!---runtime/Loading-screens.md-->
-[← Back](readme.md) | [🏠 Home](../readme.md)
+[← Back](readme.md) | [🏠 Home](../../readme.md)
 ## Runtime
 ### Loading screens
 
@@ -12,7 +12,7 @@ This guide explains how to use and customize loading screens in **Advanced Scene
 
 ## Types of Loading Screens
 
-ASM supports two types of loading screens:
+ASM supports both scene-based and discoverable loading screens.
 
 ### Scene-based Loading Screens
 
@@ -24,7 +24,7 @@ See: [Scene-based loading screens](Loading-screens-(scene-based).md)
 
 ### Discoverable Loading Screens
 
-Implemented entirely in code using UI Toolkit and discoverables.
+Implemented as a UI Toolkit `LoadingScreenViewModel` that ASM finds through the `[LoadingScreen]` attribute.
 
 Ideal for lightweight loading screens that do not require a dedicated scene.
 
@@ -78,45 +78,7 @@ IEnumerator Coroutine()
 
 ## Progress Reporting with `ILoadProgressData`
 
-#### [Scene-based loading screens](Loading-screens-(scene-based).md)
-
-Scene-based loading screens can override `OnProgressChanged` to receive progress updates.
-
-```csharp
-public override void OnProgressChanged(ILoadProgressData progress) { ... }
-```
-
-#### [Discoverable loading screens](Loading-screens-(discoverables-based).md)
-
-Discoverable loading screens do not currently provide a dedicated `OnProgressChanged` callback. This will be improved in a future update.
-
-Instead, progress listeners must currently be registered manually. 
-Implement `ILoadProgressListener` and register the loading screen when it is shown:
-
-```csharp
-using AdvancedSceneManager.Loading;
-
-public class MyLoadingScreen : ..., ILoadProgressListener
-{
-    protected override async Awaitable OnAddedAsync()
-    {
-        LoadingScreenUtility.RegisterLoadProgressListener(this);
-        ...
-    }
-
-    protected override async Awaitable OnRemovedAsync()
-    {
-        ...
-        LoadingScreenUtility.UnregisterLoadProgressListener(this);
-    }
-    
-    void ILoadProgressListener.OnProgressChanged(ILoadProgressData progress)
-    {
-        // Handle progress updates here
-    }
-
-}
-```
+ASM reports progress through `ILoadProgressData`. See the [scene-based guide](Loading-screens-(scene-based).md#progress-reporting) and the [discoverables guide](Loading-screens-(discoverables-based).md#progress-reporting) for examples of receiving updates.
 
 ### Built-in Progress types:
 
@@ -145,7 +107,7 @@ LoadingScreenUtility.ReportProgress(new MessageLoadProgressData("Loading...", 0.
 #### ✅ Custom Progress Types
 
 ```csharp
-public readonly struct MyCustomProgress : LoadProgressData 
+public readonly struct MyCustomProgress : ILoadProgressData
 {
     public float value { get; }
 }
@@ -162,4 +124,4 @@ LoadingScreenUtility.ReportProgress(new MyCustomProgress());
 [📄 Preloading](Preloading.md)\
 [📄 Scene loaders](Scene-loaders.md)
 
-[← Back](readme.md) | [🏠 Home](../readme.md)
+[← Back](readme.md) | [🏠 Home](../../readme.md)

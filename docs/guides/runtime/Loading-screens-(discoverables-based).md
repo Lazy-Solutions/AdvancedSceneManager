@@ -1,5 +1,5 @@
 <!---runtime/Loading-screens-(discoverables-based).md-->
-[← Back](loading-screens.md) | [🏠 Home](../readme.md)
+[← Back](Loading-screens.md) | [🏠 Home](../../readme.md)
 ## Runtime
 ### Discoverables-based loading screens
 
@@ -10,14 +10,14 @@ Discoverable loading screens are a lightweight alternative to scene-based loadin
 Getting a reference in code to a discoverable loading screen is a little different from scene-based loading screens, but can be done like so:
 
 ```csharp
-if (SceneManager.discoverables.GetDiscoverable<FadeLoadingScreen, LoadingScreenAttribute>(out var discoverable))
+if (SceneManager.discoverables.GetDiscoverable<LoadingMessageViewModel, LoadingScreenAttribute>(out var discoverable))
 {
     var loadingScreenReference = (LoadingScreenReference)discoverable;
     ...
 }
 ```
 
-`FadeLoadingScreen` is the type of your `LoadingScreenViewModel` class.
+`LoadingMessageViewModel` is the example view model defined below.
 
 The attribute type should be either:
 - `LoadingScreenAttribute`
@@ -57,52 +57,66 @@ void SetupPicker(VisualElement view)
 
 > `LoadingScreenPicker` is intended for custom editor UI. A dedicated property drawer will be added in a future release.
 
-#### Custom discoverable based loading screens
+#### Creating a discoverable loading screen
 
-To create a loading screen, inherit from `LoadingScreenViewModel<T>` and add the `[LoadingScreen]` attribute:
+Inherit from `LoadingScreenViewModel`, add the `[LoadingScreen]` attribute, and provide the UI through `CreateGUI()` or a UXML template. The attribute name appears in the loading screen picker. Select **Loading Message** on a collection or as the default loading screen in ASM Settings.
 
 ```csharp
-[LoadingScreen("Fade")]
-public class FadeLoadingScreen : LoadingScreenViewModel<FadeLoadingScreen.ConfigBag>
+using AdvancedSceneManager.Loading;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+[LoadingScreen("Loading Message")]
+public class LoadingMessageViewModel : LoadingScreenViewModel
 {
-
-    [Serializable]
-    public class ConfigBag : LoadingScreenConfigBag
+    public override VisualElement CreateGUI()
     {
-        public float fadeOutDuration = 1;
-        public float fadeInDuration = 0.85f;
-        public Color color = Color.black;
+        return new Label("Loading...")
+        {
+            name = "loading-message",
+            style =
+            {
+                flexGrow = 1,
+                backgroundColor = Color.black,
+                color = Color.white,
+                unityTextAlign = TextAnchor.MiddleCenter
+            }
+        };
     }
-
-    // SceneManager.views is internal to ASM and is only used here as an example.
-    // Your own loading screens would typically return a VisualTreeAsset from your project or use CreateGUI().
-    public override VisualTreeAsset template =>
-        SceneManager.views.loadingScreens.fadeLoadingScreen; 
-
 }
 ```
 
-> If no configuration is needed, inherit from `LoadingScreenViewModel` instead.
+#### Loading screens with per-use configuration
 
-#### Loading screen attributes
-
-ASM discovers loading screens using [discoverable attributes](../services/discoverables.md):
+Use `LoadingScreenViewModel<T>` when the screen needs serialized settings. This example loads a UXML asset from `Assets/Resources/LoadingScreens/LoadingPanel.uxml`.
 
 ```csharp
-[LoadingScreen("Fade")]
-public class FadeLoadingScreen : LoadingScreenViewModel
-{ }
+using System;
+using AdvancedSceneManager.Loading;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+[LoadingScreen("Loading Panel")]
+public class LoadingPanelViewModel : LoadingScreenViewModel<LoadingPanelViewModel.ConfigBag>
+{
+    [Serializable]
+    public class ConfigBag : LoadingScreenConfigBag
+    {
+        public string message = "Loading...";
+    }
+
+    public override VisualTreeAsset template =>
+        Resources.Load<VisualTreeAsset>("LoadingScreens/LoadingPanel");
+
+    protected override void OnAdded()
+    {
+        if (view.Q<Label>("loading-message") is Label label)
+            label.text = configBag.message;
+    }
+}
 ```
 
-For splash screens (used during startup), use:
-
-```csharp
-[SplashScreen("ASM Logo")]
-public class ASMSplashScreen : LoadingScreenViewModel
-{ }
-```
-
-The string passed to the attribute is the display name shown in loading screen pickers and when the loading screen is active.
+Add a label named `loading-message` to the UXML to display the configured message. For startup screens, use the `[SplashScreen]` attribute. See [Splash screens](Splash-screens.md).
 
 #### Lifecycle
 
@@ -129,12 +143,8 @@ public override VisualTreeAsset template =>
 ```
 
 ##### CreateGUI
-```csharp
-public override VisualElement CreateGUI()
-{
-    return new VisualElement();
-}
-```
+
+Override `CreateGUI()` to build the visual tree in C#, as shown in the **Loading Message** example above.
 
 ##### Template path (Editor Only)
 ```csharp
@@ -157,6 +167,32 @@ public class ConfigBag : LoadingScreenConfigBag
 
 Configuration values are serialized and can be customized via the button next to the loading screen picker. Each usage of a loading screen maintains its own configuration. For example, Collection A and Collection B can use separate values, even if they use the same loading screen.
 
+#### Progress reporting
+
+Implement `ILoadProgressListener` on your view model to receive progress updates. Register the listener when the screen is shown and unregister it when the screen is hidden.
+
+```csharp
+using AdvancedSceneManager.Loading;
+using AdvancedSceneManager.Utility;
+using UnityEngine.UIElements;
+
+[LoadingScreen("Loading Message with Progress")]
+public class LoadingProgressViewModel : LoadingMessageViewModel, ILoadProgressListener
+{
+    protected override void OnAdded() =>
+        LoadingScreenUtility.RegisterLoadProgressListener(this);
+
+    protected override void OnRemoved() =>
+        LoadingScreenUtility.UnregisterLoadProgressListener(this);
+
+    void ILoadProgressListener.OnProgressChanged(ILoadProgressData progress)
+    {
+        if (view.Q<Label>("loading-message") is Label label)
+            label.text = $"Loading... {progress.value:P0}";
+    }
+}
+```
+
 #### Default loading screens
 
 ASM includes several built-in discoverable loading screens:
@@ -174,4 +210,4 @@ ASM includes several built-in discoverable loading screens:
 [📄 Preloading](Preloading.md)\
 [📄 Scene loaders](Scene-loaders.md)
 
-[← Back](readme.md) | [🏠 Home](../readme.md)
+[← Back](Loading-screens.md) | [🏠 Home](../../readme.md)

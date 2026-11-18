@@ -1,5 +1,5 @@
 <!---runtime/Loading-screens-(scene-based).md-->
-[← Back](loading-screens.md) | [🏠 Home](../readme.md)
+[← Back](Loading-screens.md) | [🏠 Home](../../readme.md)
 ## Runtime
 ### Scene-based loading screens
 
@@ -25,51 +25,31 @@ Or otherwise, simply like this in a script:
 To create a custom loading screen, inherit from `AdvancedSceneManager.Loading.LoadingScreen`:
 
 ```csharp
-//Fades a CanvasGroup, using FadeUtility.Fade() extension method.
-//Updates a progress bar with load progress.
+using System.Collections;
+using AdvancedSceneManager.Loading;
+using AdvancedSceneManager.Utility;
+using UnityEngine;
+using UnityEngine.UI;
+
 public class MyLoadingScreen : LoadingScreen
 {
+    [SerializeField] private Slider slider;
+    [SerializeField] private CanvasGroup fadeGroup;
+    [SerializeField] private float fadeDuration = 0.5f;
 
-    public Slider slider;
-    public CanvasGroup fadeGroup;
-    public float fadeDuration = 0.5f;
+    public override IEnumerator OnOpen() => fadeGroup.Fade(1, fadeDuration);
 
-    public override IEnumerator OnOpen() => FadeIn();
+    public override IEnumerator OnClose() => fadeGroup.Fade(0, fadeDuration);
 
-    public override IEnumerator OnClose() 
-	{
-        if (slider) 
-			slider.gameObject.SetActive(false);
-		yield return FadeOut();
+    public override void OnProgressChanged(ILoadProgressData progress)
+    {
+        if (slider)
+            slider.value = progress.value;
     }
-
-    public override void OnProgressChanged(ILoadProgressData progress) 
-	{
-        if (slider) 
-			slider.value = progress.value;
-    }
-
-	protected IEnumerator FadeIn()
-	{
-
-		fadeBackground.color = color; //Color can be changed when using FadeUtility methods
-
-		if ((fadeInDurationOverride ?? fadeDuration) > 0)
-			yield return fadeGroup.Fade(1, fadeInDurationOverride ?? fadeDuration);
-		else
-			fadeGroup.alpha = 1;
-
-	}
-
-	protected IEnumerator FadeOut()
-	{
-		yield return fadeGroup.Fade(0, fadeDuration);
-	}
-        
 }
 ```
 
-Once created, add the component to a scene and assign that scene as either:
+Add the component to a dedicated scene. Assign the canvas group and slider in the Inspector, and set the canvas group's initial alpha to `0` so it fades in when the scene opens. Save the scene, then select it as either:
 
 - A collection-specific loading screen
 - The default loading screen in ASM Settings
@@ -113,4 +93,4 @@ Use the reload button in the loading screen picker dropdown to force ASM to resc
 [📄 Preloading](Preloading.md)\
 [📄 Scene loaders](Scene-loaders.md)
 
-[← Back](readme.md) | [🏠 Home](../readme.md)
+[← Back](Loading-screens.md) | [🏠 Home](../../readme.md)
