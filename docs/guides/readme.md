@@ -10,5 +10,5 @@
 [📁 API](api/readme.md)
 
 [📄 Quick start](Quick-start.md)\
-[📄 Common questions](Common-questions.md)\
+[📄 Common questions](Frequently-asked-questions.md)\
 [📄 Videos](Videos.md)
