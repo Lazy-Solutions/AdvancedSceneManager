@@ -24,7 +24,6 @@ Older Video
 ### Related pages
 [📄 Quick start](Quick-start.md)  
 [📄 Common questions](Common-questions.md)  
-[📄 Updating](Updating.md)  
 [📄 Videos](Videos.md)
 
 [← Back](readme.md) | [🏠 Home](readme.md)
