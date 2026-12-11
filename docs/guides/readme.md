@@ -11,6 +11,5 @@
 
 [📄 Quick start](Quick-start.md)\
 [📄 Common questions](Common-questions.md)\
-[📄 In-game toolbar](In-game-toolbar.md)\
 [📄 Updating](Updating.md)\
 [📄 Videos](Videos.md)
