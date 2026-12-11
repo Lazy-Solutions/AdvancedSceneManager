@@ -154,7 +154,6 @@ To reset all Advanced Scene Manager configuration, delete the following:
 ### Related pages
 [📄 Quick start](Quick-start.md)  
 [📄 Common questions](Common-questions.md)  
-[📄 In-game toolbar](In-game-toolbar.md)  
 [📄 Updating](Updating.md)  
 [📄 Videos](Videos.md)
 
