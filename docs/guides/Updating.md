@@ -81,7 +81,6 @@ To prevent issues, you must **manually uninstall** the old version before instal
 ### Related pages
 [📄 Quick start](Quick-start.md)  
 [📄 Common questions](Common-questions.md)  
-[📄 In-game toolbar](In-game-toolbar.md)  
 [📄 Updating](Updating.md)  
 [📄 Videos](Videos.md)
 
