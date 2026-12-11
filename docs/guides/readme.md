@@ -11,5 +11,4 @@
 
 [📄 Quick start](Quick-start.md)\
 [📄 Common questions](Common-questions.md)\
-[📄 Updating](Updating.md)\
 [📄 Videos](Videos.md)
