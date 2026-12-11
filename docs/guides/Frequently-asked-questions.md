@@ -117,28 +117,11 @@ Advanced Scene Manager does not allow redistribution, so public repos must ignor
 Each collaborator will need to install Advanced Scene Manager manually in their local project.  
 We wish this weren’t necessary, but unfortunately, that’s how licensing works.
 
-## What is the difference between patches and asset store updates?
+## How do I update Advanced Scene Manager?
+Download and import updates, including patches, from My Assets in Unity’s Package Manager. 
 
-Asset store updates happens irreguarly, and has been properly tested to be stable, both by us and Unity. Validation process can take upwards of a few days.
-
-Patches on the other hand have quicker turn around, we can push instantly, but they might be less stable. We always test what we changed in a patch, and do our best to test Advanced Scene Manager in general, but we do not guarantee that Advanced Scene Manager is 100% stable in a patch. 
-
-**If you do get a bug though, just let us know, and we'll push a new patch fixing it as soon as we are able.**
-
-### Patches can be downloaded from:
-
-**Github:**
-[Github releases](https://github.com/Lazy-Solutions/AdvancedSceneManager/releases/latest) hosts .unitypackages for download. A notification will be sent on discord to the [#suggestions](https://discord.com/channels/519089118467325952/806112082873024562) channel on discord when a new github release is made.
-
-**Inside of the Advanced Scene Manager window:**
-Advanced Scene Manager will automatically check for updates and give a notification. This can be turned off in settings.
-
-The settings page can also be used to check for updates manually. Note that asset store updates cannot be downloaded from here, and must be downloaded via the unity package manager.
-
-![](image/popup-settings-updates.png)
-
-**Legacy (Advanced Scene Manager 2.7) patches**
-Patches for legacy versions can be found in [./2.7 patches/](https://github.com/Lazy-Solutions/AdvancedSceneManager/tree/main/2.7%20patches).
+> #### For ASM 3.x:
+> Before importing a major or minor release, remove the previous ASM installation to avoid leaving obsolete files behind. Keep your profiles, collections, and imported scenes.
 
 ## I want to reset Advanced Scene Manager entirely, how do I do that?
 To reset all Advanced Scene Manager configuration, delete the following:
